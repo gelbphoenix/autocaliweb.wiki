@@ -19,4 +19,7 @@ PROXY_SCRIPT_NAME=
 PROXY_SCHEME=
 PROXY_FORWARDED_HOST=
 PROXY_PORT=
+
+# Set the mode of the deployment (default production)
+APP_MODE=
 ```
