@@ -4,6 +4,7 @@ Autocaliweb supports adding different identifiers to your ebook, ecomics and co.
 
 ## Amazon
 `amazon -> amazon.com/dp/{0}`
+### Regional stores
 `amazon_* -> amazon.* (e.g. amazon_fr -> amazon.fr/dp/{0}, amazon_de -> amazon.de/dp/{0})`
 
 ## ISBN
