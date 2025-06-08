@@ -1,4 +1,4 @@
-# Autocaliceb Documentation
+# Autocaliweb Documentation
 
 > **Autocaliweb** is a web-based management tool for your eBooks, eComics, and PDFs – all in one place.
 
