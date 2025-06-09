@@ -44,3 +44,32 @@ In Autocaliweb, set
 ![image](https://github.com/user-attachments/assets/da179897-b05a-4c46-9821-8de6f82e216d)
 
 Replace `<the-unencrypted-secret>` with the random password generated earlier and `<your-authelia-domain>` with the domain used to access Authelia. Again, HTTPS is required.
+
+---
+
+## Libre Workspace
+
+[Libre Workspace](https://libre-workspace.org) is a self-hosted and modular alternative to MS 365 and Google Workspace it also includes an own OIDC Provider.
+
+This Guide assumes that you already have an Libre Workspace server setup.
+
+At first we create an new OIDC client in the Libre Workspace portal using:
+
+![image](https://github.com/user-attachments/assets/a39727aa-359e-4d6c-b896-82332efbdb76)
+
+Copy the client ID and Secret values.
+
+Now we configure the OIDC Provider in Autocaliweb with these values:
+
+```
+generic OAuth Client Id: <Client ID>
+generic OAuth Client Secret: <Client Secret>
+generic OAuth scope: openid profile email admin
+generic OAuth Metadata URL: https://<your-portal-domain>/openid/.well-known/openid-configuration
+Use Manual URLs: []
+generic OAuth Username mapper: preferred_username
+generic OAuth Email mapper: email
+generic OAuth Login Button: (Libre Workspace or your own custom name)
+```
+
+You can also find the metadata url on the overview page for OIDC clients in your Libre Workspace Portal if you want to copy/paste that value. replace the `<Client ID>` and `<Client Secret>` with the values for the specific OIDC Client that are shown in the Libre Workspace Portal.
