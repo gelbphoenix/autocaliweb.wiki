@@ -73,3 +73,40 @@ generic OAuth Login Button: (Libre Workspace or your own custom name)
 ```
 
 You can also find the metadata url on the overview page for OIDC clients in your Libre Workspace Portal if you want to copy/paste that value. replace the `<Client ID>` and `<Client Secret>` with the values for the specific OIDC Client that are shown in the Libre Workspace Portal.
+
+---
+
+## Pocket ID
+
+[Pocket ID](https://pocket-id.org) is a simple OIDC provider that allows you to sign into your services using passkeys - no passwords required!
+
+This guide assumes that you already have a Pocket ID instance (with valid TLS) running.
+
+In your Pocket ID admin account, create a new OIDC client:
+
+![image](https://github.com/user-attachments/assets/d12e9bf4-ce8e-4d0c-afcb-4cd6846a6500)
+
+Use the following format for the callback URL:
+
+![image](https://github.com/user-attachments/assets/ed47821b-726f-4013-a975-05959da01df9)
+
+After creation, copy the `Client ID`, `Client secret` and `OIDC Discovery URL`.
+
+In Autocaliweb, configure the OIDC Provider as follows:
+
+```
+generic OAuth Client Id: <Client ID>
+generic OAuth Client Secret: <Client Secret>
+generic OAuth scope: openid profile email
+generic OAuth Metadata URL: <Pocketid OIDC Discovery URL>
+Use Manual URLs: []
+generic OAuth Username mapper: preferred_username
+generic OAuth Email mapper: email
+generic OAuth Login Button: Pocket ID
+```
+Then save the config and sign out. At the login page you'll have the option to sign in with Pocket ID:
+
+![image](https://github.com/user-attachments/assets/4b3c21cd-900d-4e8a-9961-31675c4aaad7)
+
+
+![image](https://github.com/user-attachments/assets/3ec190de-e9ef-4b73-be56-6d0273f2b735)
