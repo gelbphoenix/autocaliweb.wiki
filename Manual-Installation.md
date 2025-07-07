@@ -24,7 +24,7 @@ The application **MUST** be installed in the specific path `/app/autocaliweb`. T
   
 ```bash  
 sudo git clone https://github.com/gelbphoenix/autocaliweb.git /app/autocaliweb
-sudo chown -R $USER:$USER /app/autocaliweb
+sudo chown -R $USER:$USER /app
 ```  
 ## Step 2: Prepare System Directories (Stage 1)  
   
