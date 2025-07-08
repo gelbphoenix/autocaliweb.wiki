@@ -22,4 +22,13 @@ PROXY_PORT=
 
 # Set the mode of the deployment (default production)
 APP_MODE=
+
+# Activate the debug mode of Flask (default: disabled)
+FLASK_DEBUG=
+
+# Set the Cookie Prefix
+COOKIE_PREFIX=
+
+# Use a specific cache directory (Default: cps/cache)
+CACHE_DIR=
 ```
