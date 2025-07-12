@@ -9,14 +9,7 @@ This guide provides instructions for installing Autocaliweb manually on Linux sy
 - Git  
 - SQLite3  
 - Curl  
-- Root/sudo access for initial setup  
-  
-## Two-Stage Installation Process  
-  
-Autocaliweb manual installation uses a two-stage approach to handle permission requirements safely:  
-  
-1.  **Stage 1**: Run `prep_autocaliweb.sh` as root to create system directories.  
-2.  **Stage 2**: Run `install_autocaliweb.sh` as a regular user to install the application.  
+- Root/sudo access for initial setup 
   
 ## Step 1: Clone Autocaliweb Source Code  
   
