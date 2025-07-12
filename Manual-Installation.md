@@ -26,35 +26,17 @@ The application **MUST** be installed in the specific path `/app/autocaliweb`. T
 sudo git clone https://github.com/gelbphoenix/autocaliweb.git /app/autocaliweb
 sudo chown -R $USER:$USER /app
 ```  
-## Step 2: Prepare System Directories (Stage 1)  
-  
-Navigate to the cloned directory and run the preparation script as root. This script will create necessary system-level directories and set appropriate permissions.
-  
+## Step 2: Install Autocaliweb Application  
+Run the installation script as the root user or as a sudo user.  
 ```
 cd /app/autocaliweb
-sudo chmod +x scripts/prep_autocaliweb.sh
-sudo ./scripts/prep_autocaliweb.sh
-```  
-This creates the required directory structure:
-
-`/app/autocaliweb` - Main application directory (*created using git*)  
-`/config` - Configuration and database storage  
-`/calibre-library` - Calibre library location  
-`/acw-book-ingest` - Book ingestion directory  
-  
-These paths are hardcoded in the Python scripts and shell scripts that make up Autocaliweb. The hardcoded nature of these paths is a design choice that simplifies the Docker container setup, as it provides a consistent and predictable filesystem layout within the container. While they are configurable via the `dirs.json` file, the default values and the initial setup scripts explicitly refer to these absolute paths. This is why, in your manual installation, ***you need to ensure these directories exist and have the correct permissions***. You will have the chance to change some of these settings after the setup (*ex. if you have Calibre already installed, the setup will detect and utilize it*).   
-
-
-### Step 3: Install Autocaliweb Application (Stage 2)  
-Run the main installation script as a regular user. This script will handle the application-specific setup.  
-```
-cd /app/autocaliweb
-chmod +x scripts/install_autocaliweb.sh
-./scripts/install_autocaliweb.sh
+chmod +x scripts/manual_install_acw.sh
+./scripts/manual_install_acw.sh
 ```
 
 The installation script will:
 
+* Create the required directory structure
 * Install system dependencies  
 * Create Python virtual environment  
 * Install Python dependencies  
@@ -104,17 +86,9 @@ If you encounter hardcoded path errors, you may need to update:
 # Uninstallation
 To remove Autocaliweb:
 
-## Stop the service  
-```bash
-sudo systemctl stop autocaliweb
-sudo systemctl disable autocaliweb
+Run the uninstallation script as the root user or as a sudo user.  
 ```
-## Remove systemd service  
+cd /app/autocaliweb
+chmod +x scripts/Uninstall_acw.sh
+./scripts/Uninstall_acw.sh
 ```
-sudo rm /etc/systemd/system/autocaliweb.service  
-sudo systemctl daemon-reload  
- ``` 
-## Remove directories (optional - this will delete all data)  
-```
-sudo rm -rf /app/autocaliweb /config /calibre-library /acw-book-ingest
-```  
