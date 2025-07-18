@@ -31,4 +31,7 @@ COOKIE_PREFIX=
 
 # Use a specific cache directory (Default: cps/cache)
 CACHE_DIR=
+
+# Use a specific library directory (Default: /calibre-library)
+LIBRARY_DIR=
 ```
