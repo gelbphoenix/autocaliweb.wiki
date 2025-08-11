@@ -34,4 +34,7 @@ CACHE_DIR=
 
 # Use a specific library directory (Default: /calibre-library)
 LIBRARY_DIR=
+
+# Set if the /calibre-library path should be indexed (Default: false)
+ACW_CHOWN_LIBRARY=
 ```
