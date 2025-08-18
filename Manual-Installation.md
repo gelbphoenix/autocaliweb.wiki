@@ -6,9 +6,10 @@ This guide provides instructions for installing Autocaliweb manually on Linux sy
   
 - Linux system (Ubuntu/Debian recommended)  
 - Python 3.8 or higher  
-- Git  
-- SQLite3  
-- Curl  
+- git  
+- sqlite3  
+- curl
+- zip
 - Root/sudo access for initial setup 
   
 ## Step 1: Clone Autocaliweb Source Code  
