@@ -46,6 +46,7 @@ ACW_INSTALL_DIR=
 ACW_CONFIG_DIR=
 ACW_USER=
 ACW_GROUP=
+INGEST_DIR=
 ```
 
 These variables are primarily used by the **manual installation script** to customize installation paths and ownership. They can also override internal application defaults. If set, they take precedence over the script's default values but can be further overridden by command-line arguments provided to the installer, *see [priorities](#priorities) for more  details*.<a name="details"></a>
@@ -69,6 +70,10 @@ These variables are primarily used by the **manual installation script** to cust
 * **LIBRARY_DIR**: Specifies the root directory for your Calibre library. This is where your books and Calibre's `metadata.db` will be stored.
     * **Default (Docker/Script):** `/calibre-library` (Docker) or derived from the user's home (e.g., `~/calibre-library`) for manual installs if not set.
     * **Usage:** Can be set as an environment variable (e.g., `export LIBRARY_DIR="/mnt/books/MyCalibreLibrary"`) before running the manual install script or via command-line option `--library-dir`.
+
+* **INGEST_DIR**: Specifies the directory for new books to be processed. The manual installation script uses this as the default location for new books.
+    * **Default (script):** Derived from the user's home (e.g., `~/acw-book-ingest`).
+    * **Usage**: Can be set as an environment variable (e.g., `export INGEST_DIR="/mnt/storage/NewBooks`") before running the manual install script or via command-line option `--ingest-dir`.
 
 ### <a name="priorities">The priority order for configuration sources in the script is:</a> (*[up](#details)*)
 
