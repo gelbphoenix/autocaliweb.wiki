@@ -5,7 +5,7 @@ This guide provides instructions for installing Autocaliweb manually on Linux sy
 ## Prerequisites  
   
 - Linux system (Ubuntu/Debian recommended)  
-- Python 3.8 or higher  
+- Python 3.9 or higher  
 - git  
 - sqlite3  
 - curl
