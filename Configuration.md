@@ -38,6 +38,8 @@ LIBRARY_DIR=
 # Set if the /calibre-library path should be indexed (Default: false)
 ACW_CHOWN_LIBRARY=
 
+# Sets if the polling filesystem watcher ("poll") is used instead of inotify (for separate setting when ACW_CHOWN_LIBRARY is false, Default: inotify)
+WATCH_MODE=
 
 ```
 ### New Environment Variables for Manual Installation and Path Configuration (*coming soon*)
