@@ -3,6 +3,11 @@ Below are set up guides for common services. Feel free to contribute!
 
 Note that you can log into an existing user's account through OIDC if the usernames match. Just make sure their emails also match, otherwise Autocaliweb will crash.
 
+To enable OIDC login in Autocaliweb:
+1. Navigate to **Settings** → **Configuration** → **Edit Basic Configuration** → **Feature Configuration**
+2. In the **Login Type** dropdown, select `Use OAuth`.
+3. Scroll down to **Generic** Fill out the config.
+
 ## Authelia
 
 [Authelia](https://authelia.com) is a simple yaml-based OIDC provider.  
@@ -110,3 +115,32 @@ Then save the config and sign out. At the login page you'll have the option to s
 
 
 ![image](https://github.com/user-attachments/assets/3ec190de-e9ef-4b73-be56-6d0273f2b735)
+
+## VoidAuth
+
+[VoidAuth](https://voidauth.example.com) is an open-source SSO authentication and user management provider that stands guard in front of your self-hosted applications.
+
+This guide assumes that you already have a VoidAuth instance running.
+
+In VoidAuth OIDC Client Page:
+
+```
+Client ID: your-client-id
+Auth Method: Client Secret Basic
+Client Secret: your-client-secret
+Redirect URLs: https://autocaliweb.example.com/login/generic/authorized
+```
+
+In Autocaliweb, configure the OIDC Provider as follows:
+
+```
+generic OAuth Client Id: your-client-id
+generic OAuth Client Secret: your-client-secret
+generic OAuth scope: openid profile email
+generic OAuth Metadata URL: Copy from OIDC Info in VoidAuth (Well-Known Endpoint)
+generic OAuth Username mapper: preferred_username
+generic OAuth Email mapper: email
+generic OAuth Login Button: VoidAuth
+```
+
+Then save the config and sign out. At the login page you'll have the option to sign in with VoidAuth.
